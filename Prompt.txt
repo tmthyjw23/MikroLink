@@ -1,0 +1,64 @@
+@workspace /new
+
+Acting as a Senior React Native "Creative" Developer, generate a complete, high-fidelity prototype for an app called "MikroLink".
+
+# Context
+We are building a smart transportation app for Angkot in Manado, Indonesia.
+- **Tech Stack:** React Native (Expo Router/Navigation), TypeScript, NativeWind (TailwindCSS), React Native Maps (OpenStreetMap Tiles), React Native Reanimated (for animations), Lucide React Native (Icons).
+- **Design Language:** Modern, Clean, Rounded, "Tech-Blue" Theme.
+
+# Core Design Tokens (Tailwind Config Reference)
+- Primary Color: `#1E88E5` (Ocean Blue).
+- Background: `#F8FAFC` (Slate 50 - very light grey for depth).
+- Surface: `#FFFFFF` (Pure White).
+- Text Main: `#1E293B` (Slate 800).
+- Text Muted: `#64748B` (Slate 500).
+- Border Radius: Use `rounded-2xl` (16px) for cards, `rounded-full` for buttons.
+
+# File Structure & Implementation Details
+
+## 1. Configuration Files
+- **tailwind.config.js**: Configure colors above. Ensure `content` points to `./**/*.{ts,tsx}`.
+- **babel.config.js**: Include `nativewind/babel` and `react-native-reanimated/plugin`.
+
+## 2. Components: `components/FloatingTabBar.tsx`
+Create a custom Bottom Tab Bar that floats (doesn't touch bottom screen edge).
+- **Layout:** Absolute position, bottom 20px, left 20px, right 20px.
+- **Style:** `bg-primary` (Blue), `rounded-full`, `shadow-xl`, `shadow-blue-500/30`.
+- **Animation:** Use `Reanimated`. When a tab is pressed, the icon should scale down slightly (0.9) and bounce back (spring). The active tab icon should have a glowing white circle background or underline indicator.
+- **Icons:** Home, Map (Routes), MessageCircle (Chatbot), User (Profile).
+
+## 3. Components: `components/AnimatedButton.tsx`
+A reusable button component.
+- **Behavior:** Uses `Pressable`. On press, scale down to 0.95 using Reanimated `useAnimatedStyle`.
+- **Style:** Blue background, white text, bold, rounded-xl, shadow-lg.
+
+## 4. Screen: `screens/LoginScreen.tsx`
+- **Header:** Create a massive blue curved shape at the top using a View with `bg-primary`, `height: 40%`, and a `borderBottomLeftRadius` and `borderBottomRightRadius` of 100 (or use Svg).
+- **Logo:** Center the logo (use a placeholder Icon or Text "MikroLink") with a "Pulse" animation (continuously growing and shrinking scale slightly) to simulate a radar/GPS searching.
+- **Form:**
+  - Inputs should be white `bg-white`, `shadow-sm`, `rounded-xl`, `p-4`, `border-gray-100`.
+  - Focus state: Change border color to Primary Blue when active.
+- **Transition:** Elements should fade in from bottom (`entering={FadeInDown.delay(200)}`).
+
+## 5. Screen: `screens/HomeScreen.tsx` (Main Map)
+- **Map:** Fullscreen `MapView` using `<UrlTile>` for OpenStreetMap (no Google API key).
+- **Coords:** Manado (Lat: 1.4748, Long: 124.8428).
+- **Overlay UI:**
+  - **Top:** A floating "Glassmorphism" Search Bar. `bg-white/90`, `backdrop-blur` (if supported) or just `bg-white`, `rounded-full`, `shadow-md`, `mx-5`, `mt-12` (SafeArea). Inside: "Mau kemana hari ini, Timothy?".
+  - **Micro-interaction:** When the user pans the map, the search bar should hide/fade out. When they stop, it fades back in.
+
+## 6. Screen: `screens/RoutesScreen.tsx`
+- **Layout:** A list of Cards representing Angkot routes.
+- **Card Style:** White background, `p-4`, `mb-3`, `rounded-2xl`, `shadow-sm`.
+- **Left side:** A colored circle (dot) indicating route color.
+- **Right side:** A "View Route" button.
+- **Detail:** Add a price badge "Rp 6.000" in a small grey pill tag.
+- **List Animation:** Use `LayoutAnimation` or Reanimated `entering={FadeInDown.delay(index * 100)}` for a staggered entrance effect (items popping in one by one).
+
+## 7. Navigation: `App.tsx`
+- Setup `NavigationContainer`.
+- Use `createBottomTabNavigator` but pass `tabBar={(props) => <FloatingTabBar {...props} />}` to render the custom component.
+- Ensure `SafeAreaProvider` is wrapping everything.
+
+Please generate the code for these files, ensuring all imports (Lucide, Reanimated, NativeWind) are correct.
